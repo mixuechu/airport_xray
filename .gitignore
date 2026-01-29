@@ -1,0 +1,13 @@
+# 忽略证书文件（包含敏感信息）
+certs/*
+!certs/.gitkeep
+
+# 忽略备份文件
+*.backup
+*.bak
+*.old
+
+# 忽略日志文件
+*.log
+
+

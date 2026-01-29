@@ -1,0 +1,49 @@
+# Clash 配置文件（TLS 加密版本）
+# 服务器信息：
+# 地址: example.com (或 1.2.3.4)
+# 端口: 443
+# UUID: YOUR_UUID_HERE
+# TLS: 已启用
+
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "Xray-VMess-TLS"
+    type: vmess
+    server: www.example.com
+    port: 443
+    uuid: YOUR_UUID_HERE
+    alterId: 0
+    cipher: auto
+    network: tcp
+    tls: true
+    servername: www.example.com
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - "Xray-VMess-TLS"
+      - "DIRECT"
+
+  - name: "Auto"
+    type: url-test
+    proxies:
+      - "Xray-VMess-TLS"
+    url: 'http://www.gstatic.com/generate_204'
+    interval: 300
+
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT
+  - IP-CIDR,172.16.0.0/12,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT
+  - IP-CIDR,10.0.0.0/8,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,Proxy
+
